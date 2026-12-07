@@ -62,6 +62,7 @@ APK собирает workflow [`android-apk.yml`](.github/workflows/android-apk.
 - [Правила для разработчика](CONTRIBUTING.md)
 - [Сценарий показа и план презентации](docs/demo-lab5.md)
 - [Журнал проверки качества](docs/quality-review-lab4.md)
+- [Проверка APK на двух телефонах, 7 декабря 2026 года](docs/device-check-lab5.md)
 - [Закрытый дефект системного звонка](https://github.com/jjhu-afk/mathalarm/issues/1)
 
 Файл лицензии в репозитории отсутствует. Условия дальнейшего использования кода нужно согласовать с владельцами проекта.
