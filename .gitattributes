@@ -1,0 +1,2 @@
+# Keep the Android Java bridge in the APK; omit it from GitHub's language chart.
+android_src/**/*.java -linguist-detectable
