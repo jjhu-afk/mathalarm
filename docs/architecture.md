@@ -7,7 +7,7 @@ MathAlarm работает на одном Android-телефоне. Регис�
 ## Как проходит сигнал
 
 1. `main.py` проверяет поля формы и сохраняет запись через `AlarmStore` в SQLite.
-2. `mathalarm/android.py` передаёт `id`, время и маску дней в `AlarmBridge.java` через Pyjnius.
+2. `mathalarm/android.py` передаёт `id`, время и маску дней компоненту `AlarmBridge` из `android_src/` через Pyjnius.
 3. `AlarmBridge` находит следующее подходящее время и вызывает `AlarmManager.setAlarmClock()`. Данные расписания дублируются в Android `SharedPreferences`, чтобы компонент мог восстановить сигнал без запущенного Python-интерфейса.
 4. В назначенное время `AlarmReceiver` планирует следующий повтор и запускает `AlarmService`. Сервис воспроизводит системный звук и показывает уведомление с переходом к экрану задач.
 5. `main.py` открывает `ChallengeSession`. После всех верных ответов вызывает `stopRinging()`, а сервис прекращает звук.
@@ -28,7 +28,7 @@ MathAlarm работает на одном Android-телефоне. Регис�
 | Модель и хранение | `mathalarm/model.py`, `storage.py` | Ограничения значений и сохранение после повторного открытия. |
 | Расписание и примеры | `mathalarm/schedule.py`, `examples.py` | Переход через неделю, неверный ответ, конец сессии. |
 | Android | `mathalarm/android.py`, `android_src/` | Разрешения, сигнал при закрытом интерфейсе, уведомление, перезагрузка. |
-| Сборка | `buildozer.spec`, `.github/workflows/` | Совместимость Java-компонентов с APK и успешный CI. |
+| Сборка | `buildozer.spec`, `.github/workflows/` | Совместимость системных компонентов Android с APK и успешный CI. |
 
 Тесты Python находятся в `tests/`; команда запуска — `python -m unittest discover -s tests -v`. Эти тесты проверяют модель, SQLite, расписание и примеры, но не заменяют испытание APK на телефоне. Сборка APK задана в `.github/workflows/android-apk.yml`. При изменении Android-кода нужно заново собрать APK и повторить основной сценарий на устройстве.
 
