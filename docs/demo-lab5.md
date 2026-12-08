@@ -31,4 +31,4 @@
                                   все ответы верны → остановка звука
 ```
 
-Ссылки для проверки: [исходники](https://github.com/jjhu-afk/mathalarm), [выпуск APK](https://github.com/jjhu-afk/mathalarm/releases/tag/v0.2.0-android-rebuild-2026-12-08), [CI](https://github.com/jjhu-afk/mathalarm/actions), [дефект BUG-01](https://github.com/jjhu-afk/mathalarm/issues/1). Запись экрана и фотографии телефона в репозитории пока не размещены; перед очной защитой их нужно снять, если преподаватель требует резерв именно в таком виде.
+Ссылки для проверки: [исходники](https://github.com/jjhu-afk/mathalarm), [выпуск APK](https://github.com/jjhu-afk/mathalarm/releases/tag/v0.2.0-android-rebuild-2026-12-08), [CI](https://github.com/jjhu-afk/mathalarm/actions), [дефект BUG-01](https://github.com/jjhu-afk/mathalarm/issues/1). Для запасного показа по заданию нужно подготовить скриншоты, короткое видео или запись экрана. Пока таких материалов нет.
