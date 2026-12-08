@@ -22,5 +22,16 @@ addition = """        # Application child elements (receivers and services)
 
 if contents.count(anchor) != 1:
     raise RuntimeError("Unsupported Buildozer version: manifest hook not found")
-source.write_text(contents.replace(anchor, addition + anchor, 1))
+contents = contents.replace(anchor, addition + anchor, 1)
+
+# Buildozer currently picks the newest SDK build-tools preview and passes its
+# normalized version (for example 38.0.0rc1) to sdkmanager, which expects the
+# package name 38.0.0-rc1. Use the stable build-tools version used with API 36.
+version_anchor = "            build_tools_versions.append(parse(version))\n"
+version_replacement = "            if version == '36.0.0':\n                build_tools_versions.append(parse(version))\n"
+if contents.count(version_anchor) != 1:
+    raise RuntimeError("Unsupported Buildozer version: build-tools hook not found")
+contents = contents.replace(version_anchor, version_replacement, 1)
+
+source.write_text(contents)
 print("Enabled Buildozer application XML support:", source)
